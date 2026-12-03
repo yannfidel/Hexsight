@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hexsight — Página nas redes (fictícia)</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/logo-hexsight.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="pagina-perfil">
+
+  <header class="topo">
+    <a class="marca" href="index.html#documentacao">← voltar ao site</a>
+    <span class="aviso-ficticio">página fictícia · trabalho de curso</span>
+  </header>
+
+  <main class="perfil">
+
+    <!--
+      BANNER: salve em assets/perfil/ como banner.webp, banner.png ou banner.jpg
+      (sugestão: 1500 x 500 px, proporção 3:1).
+    -->
+    <div class="banner" role="img" aria-label="Banner da Hexsight"></div>
+
+    <section class="perfil-topo">
+      <div class="perfil-avatar">
+        <img src="assets/animations/abertura-poster.webp" alt="Logo da Hexsight" width="80" height="70">
+      </div>
+      <div class="perfil-info">
+        <h1>hexsight.editora</h1>
+        <p class="categoria">Editora · Livros e design editorial</p>
+        <ul class="numeros">
+          <li><strong>4</strong> livros</li>
+          <li><strong>4</strong> integrantes</li>
+          <li><strong>1</strong> reels</li>
+        </ul>
+        <p class="bio">Livros que olham de volta. Editora fictícia criada como trabalho de curso.</p>
+      </div>
+    </section>
+
+    <!--
+      REELS: salve o vídeo em assets/perfil/ como reels.mp4 (ou reels.webm).
+      Proporção vertical 9:16 (ex.: 1080 x 1920 px).
+      Capa opcional: assets/perfil/reels-capa.jpg
+    -->
+    <section class="reels" aria-labelledby="t-reels">
+      <h2 id="t-reels" class="titulo-pequeno">Reels</h2>
+      <div class="moldura-reels">
+        <p class="vazio">reels.mp4<br><small>em assets/perfil/</small></p>
+        <video controls playsinline preload="metadata" poster="assets/perfil/reels-capa.jpg">
+          <source src="assets/perfil/reels.mp4" type="video/mp4">
+          <source src="assets/perfil/reels.webm" type="video/webm">
+          Seu navegador não reproduz este vídeo.
+        </video>
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer class="rodape">
+    <p>Página inteiramente fictícia, sem ligação com qualquer rede social real. Feita só com HTML e CSS.</p>
+  </footer>
+
+</body>
+</html>

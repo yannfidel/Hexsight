@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hexsight — Editora</title>
+  <meta name="description" content="Hexsight: site institucional de uma editora fictícia, desenvolvido como trabalho de curso.">
+  <link rel="icon" href="assets/logo-hexsight.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip" href="#sobre">Pular para o conteúdo</a>
+
+  <!-- cortina que cobre o menu no começo e se abre depois da animação -->
+  <div class="cortina" aria-hidden="true"></div>
+
+  <!-- MENU -->
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label="Hexsight, início">
+      <img src="assets/animations/triangulo.webp" alt="" width="34" height="29">
+      <span>hexsight</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#livros">livros</a></li>
+        <li><a href="#artistas">artistas</a></li>
+        <li><a href="#sobre">sobre</a></li>
+        <li><a href="#documentacao">documentação</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!--
+      ABERTURA / ANIMAÇÃO
+      O olho que pisca é um vídeo em assets/animations/ (abertura.mp4 e abertura.webm).
+      Para trocar a animação, exporte do After Effects com esses mesmos nomes
+      (fundo preto, sem áudio, proporção 860 x 780).
+    -->
+    <section class="abertura" id="inicio" aria-label="Abertura">
+      <div class="nevoa" aria-hidden="true"></div>
+
+      <div class="palco">
+        <div class="logo">
+          <span class="linha-olho" aria-hidden="true"></span>
+          <span class="fantasma f-sangue" aria-hidden="true"></span>
+          <span class="fantasma f-aco" aria-hidden="true"></span>
+          <video class="olho-video" autoplay muted loop playsinline preload="auto" poster="assets/animations/abertura-poster.webp" width="860" height="780" role="img" aria-label="Logo da Hexsight: um olho dentro de dois triângulos que pisca">
+            <source src="assets/animations/abertura.mp4" type="video/mp4">
+            <source src="assets/animations/abertura.webm" type="video/webm">
+          </video>
+          <!-- mostrado no lugar do vídeo para quem prefere menos movimento -->
+          <img class="logo-estatico" src="assets/animations/abertura-poster.webp" alt="Logo da Hexsight: um olho dentro de dois triângulos" width="860" height="780">
+          <span class="brilho" aria-hidden="true"></span>
+        </div>
+
+        <h1 class="nome" aria-label="hexsight">
+          <span aria-hidden="true" style="--i:0">h</span><span aria-hidden="true" style="--i:1">e</span><span aria-hidden="true" style="--i:2">x</span><span aria-hidden="true" style="--i:3">s</span><span aria-hidden="true" style="--i:4">i</span><span aria-hidden="true" style="--i:5">g</span><span aria-hidden="true" style="--i:6">h</span><span aria-hidden="true" style="--i:7">t</span>
+        </h1>
+        <p class="lema">editora · livros que olham de volta</p>
+      </div>
+
+      <p class="dica">role</p>
+    </section>
+
+    <!-- FAIXA EM MOVIMENTO -->
+    <div class="faixa" aria-hidden="true">
+      <div class="trilho">
+        <span>livros<i></i>artistas<i></i>edições obscuras<i></i>papel e tinta<i></i>hexsight<i></i>livros<i></i>artistas<i></i>edições obscuras<i></i>papel e tinta<i></i>hexsight<i></i></span>
+        <span>livros<i></i>artistas<i></i>edições obscuras<i></i>papel e tinta<i></i>hexsight<i></i>livros<i></i>artistas<i></i>edições obscuras<i></i>papel e tinta<i></i>hexsight<i></i></span>
+      </div>
+    </div>
+
+    <!-- SOBRE -->
+    <section class="sobre" id="sobre">
+      <h2 class="titulo-secao"><span class="num">01</span>Sobre a editora</h2>
+      <div class="cards-sobre">
+        <article class="card-sobre">
+          <h3>História</h3>
+          <p>A Hexsight nasceu de uma sala de aula e de uma pergunta: o que acontece quando um livro olha de volta para quem o lê? Desde então, publicamos obras que preferem a sombra ao holofote.</p>
+        </article>
+        <article class="card-sobre">
+          <h3>Propósito</h3>
+          <p>Editar com cuidado artesanal e atitude experimental, aproximando autores, ilustradores e leitores em projetos de design editorial contemporâneo.</p>
+        </article>
+        <article class="card-sobre">
+          <h3>Catálogo</h3>
+          <p>Quatro títulos iniciais de terror, do gelo antártico ao laboratório, todos concebidos como objetos: capa, papel e página pensados em conjunto.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- LIVROS -->
+    <section class="livros" id="livros">
+      <h2 class="titulo-secao"><span class="num">02</span>Livros</h2>
+      <nav class="indice-livros" aria-label="Índice dos livros">
+        <a href="#livro-1"><b>I</b>O Enigma de Outro Mundo</a>
+        <a href="#livro-2"><b>II</b>A hora do pesadelo</a>
+        <a href="#livro-3"><b>III</b>Bruxa de Blair</a>
+        <a href="#livro-4"><b>IV</b>A Mosca</a>
+      </nav>
+    </section>
+
+    <!--
+      CAPAS DOS LIVROS: salve o PNG de cada capa em assets/livros/ com o nome
+      livro-1.png, livro-2.png, livro-3.png e livro-4.png.
+      Também funcionam .webp e .jpg (nessa ordem de prioridade).
+      Qualquer proporção serve; PNG com fundo transparente também (a sombra acompanha o contorno).
+      Enquanto o arquivo não existir, aparece a capa padrão com o título.
+      Para mudar título, frase, sinopse e ficha técnica, edite os textos de cada sessão abaixo.
+    -->
+
+    <!-- I · O Enigma de Outro Mundo -->
+    <section class="sessao-livro tema-enigma" id="livro-1" aria-labelledby="titulo-livro-1">
+      <div class="ambiente" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>
+      <span class="numeral" aria-hidden="true">I</span>
+
+      <div class="conteudo">
+        <figure class="capa-livro">
+          <object class="capa-arquivo" data="assets/livros/livro-1.png" type="image/png" role="img" aria-label="Capa do livro O Enigma de Outro Mundo">
+            <object data="assets/livros/livro-1.webp" type="image/webp">
+              <object data="assets/livros/livro-1.jpg" type="image/jpeg">
+                <div class="capa-padrao"><strong>O Enigma<br>de Outro Mundo</strong><small>sua capa aqui · livro-1.png</small></div>
+              </object>
+            </object>
+          </object>
+        </figure>
+
+        <div class="texto-livro">
+          <p class="volume">volume I · terror científico</p>
+          <h3 id="titulo-livro-1">O Enigma de Outro Mundo</h3>
+          <p class="frase">No gelo, a desconfiança é a única coisa que não congela.</p>
+          <p class="sinopse">Uma base de pesquisa isolada na Antártida, doze pessoas e um sinal que não deveria existir. Enquanto a tempestade fecha todas as saídas, cresce a certeza de que alguém lá dentro já não é quem diz ser.</p>
+          <ul class="ficha">
+            <li><span>Autor</span>autor fictício</li>
+            <li><span>Ano</span>2026</li>
+            <li class="alerta"><span>Temperatura</span>−52 °C</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- II · A hora do pesadelo -->
+    <section class="sessao-livro tema-pesadelo inverte" id="livro-2" aria-labelledby="titulo-livro-2">
+      <div class="ambiente" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>
+      <span class="numeral" aria-hidden="true">II</span>
+
+      <div class="conteudo">
+        <figure class="capa-livro">
+          <object class="capa-arquivo" data="assets/livros/livro-2.png" type="image/png" role="img" aria-label="Capa do livro A hora do pesadelo">
+            <object data="assets/livros/livro-2.webp" type="image/webp">
+              <object data="assets/livros/livro-2.jpg" type="image/jpeg">
+                <div class="capa-padrao"><strong>A hora<br>do pesadelo</strong><small>sua capa aqui · livro-2.png</small></div>
+              </object>
+            </object>
+          </object>
+        </figure>
+
+        <div class="texto-livro">
+          <p class="volume">volume II · terror onírico</p>
+          <h3 id="titulo-livro-2">A hora do pesadelo</h3>
+          <p class="frase">Fechar os olhos passou a custar caro.</p>
+          <p class="sinopse">Dormir virou o único risco que ninguém consegue evitar. Quando os sonhos de uma cidade inteira começam a se cruzar, a fronteira entre acordar e sonhar desaparece, e o relógio deixa de marcar a mesma hora para todos.</p>
+          <ul class="ficha">
+            <li><span>Autor</span>autor fictício</li>
+            <li><span>Ano</span>2026</li>
+            <li><span>Duração</span>uma noite inteira</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- III · Bruxa de Blair -->
+    <section class="sessao-livro tema-bruxa" id="livro-3" aria-labelledby="titulo-livro-3">
+      <div class="ambiente" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>
+      <span class="numeral" aria-hidden="true">III</span>
+
+      <div class="conteudo">
+        <figure class="capa-livro">
+          <object class="capa-arquivo" data="assets/livros/livro-3.png" type="image/png" role="img" aria-label="Capa do livro Bruxa de Blair">
+            <object data="assets/livros/livro-3.webp" type="image/webp">
+              <object data="assets/livros/livro-3.jpg" type="image/jpeg">
+                <div class="capa-padrao"><strong>Bruxa<br>de Blair</strong><small>sua capa aqui · livro-3.png</small></div>
+              </object>
+            </object>
+          </object>
+        </figure>
+
+        <div class="texto-livro">
+          <p class="volume">volume III · terror found footage</p>
+          <h3 id="titulo-livro-3">Bruxa de Blair</h3>
+          <p class="frase">A floresta guarda cada passo que você dá.</p>
+          <p class="sinopse">Uma fita encontrada num bosque, três nomes sem rastro e horas de gravação em que a mata parece se mover sempre que a câmera desvia o olhar. O que sobrou das imagens é tudo o que se sabe do que aconteceu.</p>
+          <ul class="ficha">
+            <li><span>Autor</span>autor fictício</li>
+            <li><span>Ano</span>2026</li>
+            <li><span>Formato</span>fita encontrada</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- IV · A Mosca -->
+    <section class="sessao-livro tema-mosca inverte" id="livro-4" aria-labelledby="titulo-livro-4">
+      <div class="ambiente" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>
+      <span class="numeral" aria-hidden="true">IV</span>
+
+      <div class="conteudo">
+        <figure class="capa-livro">
+          <object class="capa-arquivo" data="assets/livros/livro-4.png" type="image/png" role="img" aria-label="Capa do livro A Mosca">
+            <object data="assets/livros/livro-4.webp" type="image/webp">
+              <object data="assets/livros/livro-4.jpg" type="image/jpeg">
+                <div class="capa-padrao"><strong>A Mosca</strong><small>sua capa aqui · livro-4.png</small></div>
+              </object>
+            </object>
+          </object>
+        </figure>
+
+        <div class="texto-livro">
+          <p class="volume">volume IV · body horror</p>
+          <h3 id="titulo-livro-4">A Mosca</h3>
+          <p class="frase">Cada célula tem uma segunda opinião.</p>
+          <p class="sinopse">Um experimento de laboratório, uma câmara dupla e uma presença minúscula que ninguém notou. O que sai do outro lado da porta é mais do que um cientista, e o que ele vê agora, com milhares de olhos, é o mundo em pedaços.</p>
+          <ul class="ficha">
+            <li><span>Autor</span>autor fictício</li>
+            <li><span>Ano</span>2026</li>
+            <li><span>Cenário</span>laboratório</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTISTAS / INTEGRANTES -->
+    <!--
+      CARDS DOS INTEGRANTES: cada pessoa exporta o próprio card (Photoshop/Illustrator)
+      e salva em assets/integrantes/ com o nome integrante-1, integrante-2, integrante-3 e integrante-4.
+      Formatos aceitos: .webp, .png ou .jpg (proporção 16:7, ex.: 1600 x 700 px).
+      Enquanto o arquivo não existir, aparece o card provisório com nome e papel.
+      Para trocar nome/papel, edite o texto dentro de cada <li>.
+    -->
+    <section class="artistas" id="artistas">
+      <h2 class="titulo-secao"><span class="num">03</span>Artistas e integrantes</h2>
+      <ul class="grade-integrantes">
+        <li class="integrante int-1">
+          <div class="provisorio">
+            <span class="avatar" aria-hidden="true"></span>
+            <div><strong>Yann Fidelis Vasconcelos 12526214265</strong><span>O enigma do outro mundo</span></div>
+          </div>
+          <div class="arte" role="img" aria-label="Card do Integrante 1"></div>
+        </li>
+        <li class="integrante int-2">
+          <div class="provisorio">
+            <span class="avatar" aria-hidden="true"></span>
+            <div><strong>Wallace Alexandre de Oliveira 12526214289</strong><span>A hora do pesadelo</span></div>
+          </div>
+          <div class="arte" role="img" aria-label="Card do Integrante 2"></div>
+        </li>
+        <li class="integrante int-3">
+          <div class="provisorio">
+            <span class="avatar" aria-hidden="true"></span>
+            <div><strong>Clara Pasquini Guilherme 12526210105</strong><span>A bruxa de Blair</span></div>
+          </div>
+          <div class="arte" role="img" aria-label="Card do Integrante 3"></div>
+        </li>
+        <li class="integrante int-4">
+          <div class="provisorio">
+            <span class="avatar" aria-hidden="true"></span>
+            <div><strong>Gabriel Melo Vieira Ramos  12526217130</strong><span>A Mosca</span></div>
+          </div> 
+          <div class="arte" role="img" aria-label="Card do Integrante 4"></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- DOCUMENTAÇÃO -->
+    <section class="documentacao" id="documentacao">
+      <h2 class="titulo-secao"><span class="num">04</span>Documentação</h2>
+      <p class="intro-doc">Aqui ficam o registro do processo de criação do trabalho e o caminho para a página fictícia da Hexsight, com banner e um reels.</p>
+      <div class="botoes-doc">
+        <a class="botao botao-social" href="perfil.html">
+          Página da Hexsight nas redes
+          <span class="seta" aria-hidden="true">↗</span>
+        </a>
+        <!-- Trocar o href pelo PDF ou pasta de documentação do trabalho (ex.: assets/documentacao.pdf) -->
+        <a class="botao botao-pasta" href="#">
+          <svg viewBox="0 0 48 40" width="26" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M4 8a3 3 0 0 1 3-3h11l5 6h18a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z"/>
+          </svg>
+          Pasta de documentação
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape-nome" aria-hidden="true">hexsight</p>
+    <p>A Hexsight é uma editora fictícia. Este site foi desenvolvido apenas com HTML e CSS como trabalho do curso. Nenhuma obra, pessoa ou perfil aqui representa uma editora real.</p>
+  </footer>
+
+</body>
+</html>
