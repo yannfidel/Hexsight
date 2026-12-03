@@ -208,7 +208,7 @@ body::before {
 .linha-olho {
   position: absolute; left: -12%; right: -12%; top: 50%; height: 1px; z-index: 3;
   background: linear-gradient(90deg, transparent, #fff 35%, #fff 65%, transparent);
-  box-shadow: 0 0 18px 2px rgba(255, 255, 255, .55);
+  box-shadow: 0 0 18px 2px #ffffff8c;
   transform: scaleX(0); opacity: 0;
   animation: linha 1.6s .3s var(--ease) both;
 }
@@ -366,7 +366,7 @@ section:not(.abertura) { padding: clamp(5rem, 11vw, 9rem) clamp(1rem, 4vw, 3rem)
 /* ============ SOBRE ============ */
 .sobre {
   background:
-    radial-gradient(60% 50% at 50% 0, rgba(140, 21, 34, .12), transparent 70%),
+    radial-gradient(60% 50% at 50% 0, #8c15221f, transparent 70%),
     var(--grafite);
 }
 .cards-sobre {
@@ -581,8 +581,9 @@ section.livros { background: var(--preto); padding-bottom: clamp(2.5rem, 6vw, 4.
   content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
   background: repeating-linear-gradient(0deg, rgba(243, 238, 238, 0.03) 0 1px, transparent 1px 3px);
 }
-.tema-enigma .alerta::before {
-  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: .5rem;
+.tema-enigma .alerta b { display: inline-flex; align-items: center; font-weight: 400; }
+.tema-enigma .alerta b::before {
+  content: ""; flex: none; width: 8px; height: 8px; margin-right: .55rem;
   border-radius: 50%; background: var(--acento); box-shadow: 0 0 10px var(--acento);
   animation: pisca 1.2s steps(1) infinite;
 }
@@ -648,8 +649,8 @@ section.livros { background: var(--preto); padding-bottom: clamp(2.5rem, 6vw, 4.
 
 /* ---------- III · BRUXA DE BLAIR: mata fechada, lanterna e câmera de mão ---------- */
 .tema-bruxa {
-  --fundo: #020b09; --acento: #46d6b8;
-  background: linear-gradient(180deg, #02100d 0%, #03201a 55%, #010605 100%);
+  --fundo: #0b0202; --acento: #e72525;
+  background: linear-gradient(180deg, #100202 0%, #200303 55%, #060101 100%);
 }
 .tema-bruxa .a1, .tema-bruxa .a2, .tema-bruxa .a3 {
   inset: 0 -4%;
@@ -658,9 +659,9 @@ section.livros { background: var(--preto); padding-bottom: clamp(2.5rem, 6vw, 4.
   animation: balanca 18s ease-in-out infinite alternate;
 }
 .tema-bruxa .a1 { opacity: .8;
-  background: repeating-linear-gradient(90deg, #052a21 0 10px, transparent 10px 46px, #052a21 46px 52px, transparent 52px 130px, #052a21 130px 150px, transparent 150px 240px); }
+  background: repeating-linear-gradient(90deg, #3f0404 0 10px, transparent 10px 46px, #2a0505 46px 52px, transparent 52px 130px, #2a0505 130px 150px, transparent 150px 240px); }
 .tema-bruxa .a2 { animation-duration: 26s; animation-direction: alternate-reverse;
-  background: repeating-linear-gradient(90deg, transparent 0 60px, #031812 60px 80px, transparent 80px 190px, #031812 190px 202px, transparent 202px 330px, #031812 330px 376px, transparent 376px 520px); }
+  background: repeating-linear-gradient(90deg, transparent 0 60px, #180303 60px 80px, transparent 80px 190px, #180303 190px 202px, transparent 202px 330px, #180303 330px 376px, transparent 376px 520px); }
 .tema-bruxa .a3 { animation-duration: 34s;
   background: repeating-linear-gradient(90deg, transparent 0 220px, #000 220px 292px, transparent 292px 700px, #000 700px 764px, transparent 764px 1100px); }
 @keyframes balanca { from { translate: -1.6% 0; } to { translate: 1.6% 0; } }
@@ -673,12 +674,12 @@ section.livros { background: var(--preto); padding-bottom: clamp(2.5rem, 6vw, 4.
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
     linear-gradient(180deg, #000 0, transparent 30%),
-    radial-gradient(70% 30% at 50% 100%, rgba(120, 220, 200, .16), transparent 70%),
+    radial-gradient(70% 30% at 50% 100%, rgba(220, 120, 120, 0.16), transparent 70%),
     radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .75) 100%);
 }
 .tema-bruxa::before { /* visor da câmera */
   content: ""; position: absolute; inset: clamp(.8rem, 3vw, 2rem); z-index: 3; pointer-events: none;
-  --c: rgba(220, 255, 245, .6);
+  --c: rgba(255, 220, 220, 0.6);
   background:
     linear-gradient(var(--c), var(--c)) top left / 30px 2px no-repeat,
     linear-gradient(var(--c), var(--c)) top left / 2px 30px no-repeat,

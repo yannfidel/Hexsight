@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentação do projeto — Hexsight</title>
+  <meta name="description" content="Documento de conceito e design da Hexsight, editora fictícia de terror (trabalho de curso).">
+  <link rel="icon" href="assets/logo-hexsight.svg" type="image/svg+xml">
+  <!-- reaproveita fontes, cores, menu, rodapé e grão do site principal -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ===== estilos só desta página ===== */
+    .d-wrap { width: min(100%, 960px); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
+    section.d-sec { padding-block: clamp(3rem, 7vw, 5rem); }
+
+    /* topo da página */
+    .d-hero {
+      position: relative; isolation: isolate; text-align: center;
+      padding: clamp(4rem, 10vw, 7rem) clamp(1rem, 4vw, 2rem) 2.5rem;
+      background: radial-gradient(60% 80% at 50% 0, rgba(140, 21, 34, .3), transparent 70%), var(--preto);
+    }
+    .d-hero > * { animation: surge 1.3s ease both; }
+    .d-hero > :nth-child(2) { animation-delay: .15s; }
+    .d-hero > :nth-child(3) { animation-delay: .3s; }
+    .d-hero > :nth-child(4) { animation-delay: .45s; }
+    .d-eyebrow { font-family: var(--f-label); font-size: .7rem; letter-spacing: .5em; padding-left: .5em; text-transform: uppercase; color: var(--sangue-vivo); }
+    .d-hero h1 { font-family: var(--f-titulo); font-weight: 400; font-size: clamp(3rem, 11vw, 7rem); line-height: 1; margin: 1rem 0 1.2rem; text-shadow: 0 0 50px rgba(214, 40, 57, .25); }
+    .d-sub { max-width: 46ch; margin: 0 auto 1.8rem; font-style: italic; font-size: 1.35rem; color: var(--cinza-300); }
+    .d-status {
+      display: inline-flex; align-items: center; gap: .7rem; margin-bottom: 2rem;
+      padding: .5rem 1.1rem; border: 1px dashed var(--sangue);
+      font-family: var(--f-label); font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--cinza-300);
+    }
+    .d-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sangue-vivo); box-shadow: 0 0 10px var(--sangue-vivo); animation: pisca 1.4s steps(1) infinite; }
+
+    /* índice */
+    .d-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; padding: 0 1rem 1rem; }
+    .d-nav a {
+      text-decoration: none; padding: .55rem 1.1rem; border: 1px solid var(--cinza-700);
+      font-family: var(--f-label); font-size: .64rem; letter-spacing: .24em; text-transform: uppercase; color: var(--cinza-300);
+      transition: color .4s, border-color .4s, transform .4s var(--ease);
+    }
+    .d-nav a b { color: var(--sangue-vivo); font-weight: 500; margin-right: .6rem; }
+    .d-nav a:hover, .d-nav a:focus-visible { color: var(--osso); border-color: var(--sangue-vivo); transform: translateY(-2px); }
+
+    /* títulos */
+    .d-titulo {
+      display: flex; align-items: baseline; gap: 1.2rem; margin-bottom: 2.2rem; padding-bottom: 1.1rem;
+      font-family: var(--f-titulo); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05;
+      border-bottom: 1px solid var(--cinza-700); position: relative;
+    }
+    .d-titulo::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 90px; height: 1px; background: var(--sangue-vivo); }
+    .d-titulo span { font-family: var(--f-label); font-size: .75rem; letter-spacing: .4em; color: var(--sangue-vivo); }
+    .d-h3 { margin: 2.6rem 0 1rem; font-family: var(--f-label); font-weight: 500; font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: var(--sangue-vivo); }
+    .d-h3:first-of-type { margin-top: 0; }
+    .d-txt { font-size: 1.28rem; line-height: 1.6; color: var(--cinza-300); max-width: 68ch; }
+    .d-txt + .d-txt { margin-top: 1rem; }
+    .d-txt strong, .d-lista strong { color: var(--osso); font-weight: 400; }
+    .d-lista { display: grid; gap: .8rem; margin-top: 1rem; }
+    .d-lista li { position: relative; padding-left: 1.6rem; font-size: 1.25rem; line-height: 1.55; color: var(--cinza-300); }
+    .d-lista li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; background: var(--sangue); transform: rotate(45deg); }
+
+    .d-slogan {
+      margin: 1.6rem 0 0; padding: .4rem 0 .4rem 1.6rem; border-left: 2px solid var(--sangue-vivo);
+      font-style: italic; font-size: clamp(1.5rem, 3vw, 2rem); color: var(--osso);
+    }
+    .d-slogan small { display: block; margin-top: .4rem; font-style: normal; font-family: var(--f-label); font-size: .6rem; letter-spacing: .32em; text-transform: uppercase; color: var(--cinza-500); }
+
+    .d-grid { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 1rem; }
+    .d-grid .card-sobre { padding: 1.8rem 1.6rem; }
+    .d-grid .card-sobre p { font-size: 1.2rem; }
+
+    /* campos a preencher: troque o texto e apague a classe "pendente" */
+    .pendente {
+      padding: 1rem 1.2rem; border: 1px dashed rgba(214, 40, 57, .55);
+      background: rgba(140, 21, 34, .08);
+      font-style: italic; color: var(--cinza-500) !important;
+    }
+    .pendente::before {
+      content: "a preencher"; display: block; margin-bottom: .4rem; font-style: normal;
+      font-family: var(--f-label); font-size: .55rem; letter-spacing: .32em; text-transform: uppercase; color: var(--sangue-vivo);
+    }
+
+    /* logotipo */
+    .d-logo { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: clamp(1.5rem, 5vw, 3rem); align-items: center; }
+    .d-logo figure { margin: 0; padding: 1.6rem; background: #000; border: 1px solid var(--cinza-700); position: relative; }
+    .d-logo img { width: 100%; height: auto; filter: drop-shadow(0 0 18px rgba(214, 40, 57, .3)); transition: transform 1s var(--ease); }
+    .d-logo figure:hover img { transform: scale(1.06) rotate(-2deg); }
+    .d-logo-inv figure { background: #fff; }
+.d-logo-inv img { filter: none; }
+
+    /* paleta */
+    .d-cores { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .d-cor { background: var(--cinza-900); border: 1px solid var(--cinza-700); transition: transform .5s var(--ease), border-color .5s; }
+    .d-cor:hover { transform: translateY(-5px); border-color: var(--cinza-500); }
+    .d-amostra {
+      height: 96px; border-bottom: 1px solid var(--cinza-700);
+      /* o fundo xadrez deixa visível a transparência de cores como #ffffff8c */
+      background: linear-gradient(var(--cor), var(--cor)), repeating-conic-gradient(#1b1b1b 0 25%, #2c2c2c 0 50%) 0 0 / 16px 16px;
+    }
+    .d-cor-corpo { padding: 1.1rem 1.2rem 1.3rem; }
+    .d-cor h4 { margin: 0 0 .5rem; font-family: var(--f-label); font-weight: 500; font-size: .66rem; letter-spacing: .24em; text-transform: uppercase; }
+    .d-cor code { display: inline-block; margin-bottom: .8rem; padding: .15rem .55rem; background: #000; border: 1px solid var(--cinza-700); font-size: .95rem; letter-spacing: .06em; color: var(--osso); }
+    .d-cor p { font-size: 1.05rem; line-height: 1.45; color: var(--cinza-300); }
+    .d-cor .uso { margin-bottom: .6rem; color: var(--osso); }
+
+    /* tipografia */
+    .d-fontes { display: grid; gap: 1.2rem; }
+    .d-fonte { padding: 1.6rem; background: var(--cinza-900); border: 1px solid var(--cinza-700); }
+    .d-fonte .tipo { font-family: var(--f-label); font-size: .6rem; letter-spacing: .34em; text-transform: uppercase; color: var(--sangue-vivo); margin-bottom: .9rem; }
+    .d-fonte .amostra { margin-bottom: .6rem; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; color: var(--osso); }
+    .d-fonte .nome { font-size: 1.1rem; color: var(--cinza-500); }
+    .d-fonte p.porque { margin-top: .9rem; font-size: 1.15rem; color: var(--cinza-300); font-style: italic; }
+    .d-fonte-site { display: grid; gap: 1px; margin-top: 1rem; background: var(--cinza-700); border: 1px solid var(--cinza-700); }
+    .d-fonte-site > div { padding: 1.1rem 1.3rem; background: var(--cinza-900); }
+    .d-fonte-site .amostra { margin: 0; }
+    .d-fonte-site small { display: block; margin-top: .3rem; font-family: var(--f-label); font-size: .55rem; letter-spacing: .3em; text-transform: uppercase; color: var(--cinza-500); }
+    @font-face {
+  font-family: "The Inquisition";
+  src: url("assets/fonts/the-inquisition.ttf") format("truetype");
+  font-display: swap;
+}
+
+    /* catálogo */
+    .d-livros { display: grid; gap: 1.4rem; }
+    .d-livro { --c: #fff; position: relative; padding: 1.8rem 1.8rem 1.8rem 2.2rem; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 10%, #121212), #0d0d0d 70%); border: 1px solid var(--cinza-700); overflow: hidden; transition: border-color .5s, transform .5s var(--ease); }
+    .d-livro::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); box-shadow: 0 0 24px var(--c); }
+    .d-livro:hover { border-color: color-mix(in srgb, var(--c) 60%, transparent); transform: translateX(4px); }
+    .d-livro header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1.2rem; margin-bottom: 1.2rem; }
+    .d-livro h3 { font-family: var(--f-titulo); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.05; }
+    .d-livro .vol { display: block; margin-bottom: .3rem; font-family: var(--f-label); font-size: .6rem; letter-spacing: .4em; text-transform: uppercase; color: var(--c); }
+    .d-livro .genero { padding: .3rem .8rem; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); font-family: var(--f-label); font-size: .58rem; letter-spacing: .26em; text-transform: uppercase; color: var(--c); }
+    .d-livro .conceito { font-family: var(--f-label); font-size: .58rem; letter-spacing: .3em; text-transform: uppercase; color: var(--cinza-500); margin-bottom: .5rem; }
+    .d-livro p { font-size: 1.2rem; line-height: 1.55; color: var(--cinza-300); }
+    .d-livro blockquote { margin: 1rem 0 0; padding-left: 1.2rem; border-left: 1px solid var(--cinza-500); font-style: italic; font-size: 1.2rem; color: var(--osso); }
+    .d-livro blockquote cite { display: block; margin-top: .4rem; font-style: normal; font-family: var(--f-label); font-size: .58rem; letter-spacing: .3em; text-transform: uppercase; color: var(--cinza-500); }
+    .c1 { --c: #e0283a; } .c2 { --c: #9b7bff; } .c3 { --c: #46d6b8; } .c4 { --c: #c04bff; }
+
+    /* integrantes */
+    .d-pessoas { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .d-pessoa { --c: #fff; display: flex; align-items: center; gap: 1.1rem; padding: 1.3rem 1.4rem; background: var(--cinza-900); border: 1px solid var(--cinza-700); transition: transform .5s var(--ease), border-color .5s; }
+    .d-pessoa:hover { transform: translateY(-4px); border-color: var(--c); }
+    .d-pessoa .ini { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--c); box-shadow: 0 0 18px -4px var(--c); font-family: var(--f-titulo); font-size: 1.7rem; line-height: 1; color: var(--c); }
+    .d-pessoa strong { display: block; font-weight: 400; font-size: 1.2rem; line-height: 1.25; color: var(--osso); }
+    .d-pessoa .ra { display: block; margin: .25rem 0; font-family: var(--f-label); font-size: .6rem; letter-spacing: .22em; color: var(--cinza-500); }
+    .d-pessoa .livro-ref { font-style: italic; font-size: 1.05rem; color: var(--cinza-300); }
+
+    /* moodboard */
+    .d-mood { columns: 2 280px; column-gap: 1.2rem; margin-top: 1rem; }
+    .d-mood figure { margin: 0 0 1.2rem; break-inside: avoid; overflow: hidden; border: 1px solid var(--cinza-700); background: #000; }
+    .d-mood a { display: block; }
+    .d-mood img { width: 100%; height: auto; transition: transform 1s var(--ease), filter .6s; }
+    .d-mood figure:hover img { transform: scale(1.04); filter: brightness(1.1); }
+    .d-mood figcaption { padding: .7rem 1rem; font-family: var(--f-label); font-size: .56rem; letter-spacing: .28em; text-transform: uppercase; color: var(--cinza-500); border-top: 1px solid var(--cinza-700); }
+
+    .d-acoes { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.6rem; }
+
+    /* entradas por rolagem (onde houver suporte) */
+    @supports (animation-timeline: view()) {
+      .d-titulo, .d-livro, .d-pessoa, .d-cor, .d-fonte, .d-mood figure {
+        animation: entrar linear both; animation-timeline: view(); animation-range: entry 0% entry 60%;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .d-logo { grid-template-columns: 1fr; }
+      .d-logo figure { max-width: 220px; }
+      .d-titulo { flex-direction: column; gap: .5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!--
+    COMO EDITAR ESTA PÁGINA
+    - Textos: troque direto dentro das tags <p>, <li>, <strong>, <h3>...
+    - Campos a preencher: procure por class="pendente". Escreva o texto e APAGUE a palavra "pendente" da class
+      (o aviso "a preencher" e a borda tracejada somem).
+    - Novo integrante: copie um bloco <div class="d-pessoa c1"> inteiro e altere nome, RA, livro e a cor (c1 a c4).
+    - Novo livro: copie um bloco <article class="d-livro c1"> inteiro.
+    - Cor de cada item: classes c1 (vermelho), c2 (violeta), c3 (verde-água), c4 (roxo).
+    - Novas imagens do moodboard: salve em assets/documentacao/ e copie um bloco <figure> da seção 05.
+  -->
+
+  <header class="topo">
+    <a class="marca" href="index.html" aria-label="Hexsight, voltar ao site">
+      <img src="assets/animations/triangulo.webp" alt="" width="34" height="29">
+      <span>hexsight</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html#documentacao">← voltar ao site</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- TOPO -->
+    <div class="d-hero">
+      <p class="d-eyebrow">documento de conceito e design</p>
+      <h1>Editora Hexsight</h1>
+      <p class="d-sub">livros que olham de volta</p>
+    </div>
+
+    <nav class="d-nav" aria-label="Índice do documento">
+      <a href="#visao"><b>01</b>Visão geral</a>
+      <a href="#identidade"><b>02</b>Identidade</a>
+      <a href="#catalogo"><b>03</b>Catálogo</a>
+      <a href="#redes"><b>04</b>Redes sociais</a>
+      <a href="#processo"><b>05</b>Processo</a>
+    </nav>
+
+    <!-- 1. VISÃO GERAL -->
+    <section class="d-sec" id="visao">
+      <div class="d-wrap">
+        <h2 class="d-titulo"><span>01</span>Visão geral do projeto</h2>
+
+        <h3 class="d-h3">1.1 · O que é a Hexsight?</h3>
+        <p class="d-txt">A <strong>Hexsight</strong> é uma editora fictícia independente focada no gênero de terror, suspense e ficção especulativa, concebida como um projeto acadêmico que une design editorial contemporâneo e desenvolvimento web front-end.</p>
+        <blockquote class="d-slogan">“livros que olham de volta”<small>slogan</small></blockquote>
+        <p class="d-txt" style="margin-top:1.6rem"><strong>Propósito:</strong> editar com cuidado artesanal e atitude experimental, tratando cada livro não apenas como texto, mas como um objeto físico completo (capa, papel, tipografia e página pensados em conjunto) para obras que “preferem a sombra ao holofote”.</p>
+
+        <h3 class="d-h3">1.2 · Objetivos do projeto</h3>
+        <div class="d-grid">
+          <article class="card-sobre">
+            <h3>Objetivo conceitual</h3>
+            <p>Queremos entregar uma linha de livros de terror premium que seja não só bonita como interessante também.</p>
+          </article>
+          <article class="card-sobre">
+            <h3>Público-alvo</h3>
+            <p>Jovens adultos, fãs de terror clássico e contemporâneo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. IDENTIDADE VISUAL -->
+    <section class="d-sec" id="identidade">
+      <div class="d-wrap">
+        <h2 class="d-titulo"><span>02</span>Identidade visual e direção de arte</h2>
+
+        <h3 class="d-h3">2.1 · O nome (“Hexsight”)</h3>
+        <p class="d-txt"><strong>Significado e etimologia:</strong> escolhemos esse nome pois queríamos passar “a visão enfeitiçada” dos nossos livros direto pro leitor.</p>
+
+        <h3 class="d-h3">2.2 · O logotipo</h3>
+        <div class="d-logo">
+          <figure><img src="assets/animations/triangulo.webp" alt="Logotipo da Hexsight: um olho dentro de dois triângulos" width="630" height="530"></figure>
+          <div>
+            <p class="d-txt"><strong>Descrição visual:</strong> um olho centralizado dentro de dois triângulos sobrepostos/entrelaçados.</p>
+            <ul class="d-lista">
+              <li><strong>O olho:</strong> a percepção além do óbvio.</li>
+              <li><strong>Os dois triângulos:</strong> representam geometria ocultista, estabilidade e tensão.</li>
+            </ul>
+
+            
+          </div>
+       
+        </div>
+           <div class="d-logo d-logo-inv" style="margin-top:1.6rem">
+  <figure><img src="assets/documentacao/logo-invertida.png" alt="Logotipo da Hexsight com as cores invertidas, em preto sobre fundo branco" width="630" height="530"></figure>
+  <div>
+    <p class="d-txt"><strong>Versão invertida (não utilizada):</strong> a logo também existe em preto sobre fundo claro.</p>
+    <p class="d-txt"><strong>Por que não a usamos:</strong> toda a identidade da Hexsight (site, capas e redes) vive no escuro, e é no fundo preto que o olho “brilha” e ganha a presença que o slogan promete. Sobre branco, a mesma marca fica fria e burocrática e perde a tensão ocultista dos triângulos. Por isso ela fica guardada só como alternativa para fundos claros, como impressão e documentos.</p>
+  </div>
+</div>
+
+        <h3 class="d-h3">2.3 · Paleta de cores</h3>
+        <div class="d-cores">
+          <article class="d-cor">
+            <div class="d-amostra" style="--cor:#000000"></div>
+            <div class="d-cor-corpo">
+              <h4>Cor principal (fundo)</h4>
+              <code>#000000</code>
+              <p class="uso">Fundo geral da página</p>
+              <p>Remete à escuridão, ao oculto e valoriza o contraste das capas e textos.</p>
+            </div>
+          </article>
+          <article class="d-cor">
+            <div class="d-amostra" style="--cor:#ffffff8c"></div>
+            <div class="d-cor-corpo">
+              <h4>Cor secundária</h4>
+              <code>#ffffff8c</code>
+              <p class="uso">Cards, bordas, divisórias</p>
+              <p>Contraste simples e funcional.</p>
+            </div>
+          </article>
+          <article class="d-cor">
+            <div class="d-amostra" style="--cor:#8c1522"></div>
+            <div class="d-cor-corpo">
+              <h4>Cor de destaque (accent)</h4>
+              <code>#8c1522</code>
+              <p class="uso">Links, numerações (01, 02), hovers</p>
+              <p>Quebra a monotonia e guia o olhar do usuário para ações importantes.</p>
+            </div>
+          </article>
+          <article class="d-cor">
+            <div class="d-amostra" style="--cor:#ece8e0"></div>
+            <div class="d-cor-corpo">
+              <h4>Cor de texto</h4>
+              <code>#ece8e0</code>
+              <p class="uso">Títulos e parágrafos</p>
+              <p>Garante legibilidade confortável mesmo em ambiente escuro.</p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="d-h3">2.4 · Tipografia</h3>
+        <div class="d-fontes">
+          <article class="d-fonte">
+            <p class="tipo">Fonte dos livros</p>
+           <p class="amostra" style="font-family: 'The Inquisition', Georgia, serif; letter-spacing:.04em">The Inquisition</p>
+            <p class="porque"><em>Por que foi escolhida:</em> traz um ar editorial clássico, literário e gótico.</p>
+            <!-- Para mostrar a fonte de verdade: exporte um print da capa e coloque aqui com <img src="assets/documentacao/..."> -->
+          </article>
+
+          <article class="d-fonte">
+            <p class="tipo">Fontes do site</p>
+            <div class="d-fonte-site">
+              <div><p class="amostra" style="font-family:var(--f-titulo)">Livros que olham de volta</p><small>Pirata One · títulos</small></div>
+              <div><p class="amostra" style="font-family:var(--f-label); font-size:1.3rem; letter-spacing:.3em; text-transform:uppercase">Terror científico</p><small>Cinzel · menu, rótulos e botões</small></div>
+              <div><p class="amostra" style="font-family:var(--f-texto)">Obras que preferem a sombra ao holofote.</p><small>Cormorant Garamond · textos de leitura</small></div>
+            </div>
+            <p class="porque"><em>Por que foram escolhidas:</em> elegantes, misteriosas e entregam a visão que queremos passar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CATÁLOGO -->
+    <section class="d-sec" id="catalogo">
+      <div class="d-wrap">
+        <h2 class="d-titulo"><span>03</span>Catálogo de livros</h2>
+        <p class="d-txt" style="margin-bottom:2rem">Apresentação de 4 obras clássicas do terror reimaginadas como edições especiais de 2026, divididas por subgêneros e metadados temáticos.</p>
+
+        <div class="d-livros">
+          <article class="d-livro c1">
+            <header>
+              <div><span class="vol">Volume I</span><h3>O Enigma de Outro Mundo</h3></div>
+              <span class="genero">Terror científico</span>
+            </header>
+            <p class="conceito">Conceito visual da capa · Yann</p>
+            <p>Trabalhei bastante com a ideia de dualidade e paranoia, representadas pela figura central, que é o lobo/alien, uma das primeiras figuras deformadas a aparecer na história. Tentei usar formas simplificadas para ficar digerível e ainda assim misterioso, acompanhado de um fundo preto onde passa a sensação de vazio e solidão.</p>
+          </article>
+
+          <article class="d-livro c2">
+            <header>
+              <div><span class="vol">Volume II</span><h3>A Hora do Pesadelo</h3></div>
+              <span class="genero">Terror onírico</span>
+            </header>
+            <p class="conceito">Conceito visual da capa · Wallace</p>
+            <p class="pendente">Ideia da ilustração, cores e atmosfera da capa.</p>
+          </article>
+
+          <article class="d-livro c3">
+            <header>
+              <div><span class="vol">Volume III</span><h3>Bruxa de Blair</h3></div>
+              <span class="genero">Horror found footage</span>
+            </header>
+            <p class="conceito">Conceito visual da capa · Clara</p>
+            <p class="pendente">Ideia da ilustração, cores e atmosfera da capa.</p>
+          </article>
+
+          <article class="d-livro c4">
+            <header>
+              <div><span class="vol">Volume IV</span><h3>A Mosca</h3></div>
+              <span class="genero">Body horror</span>
+            </header>
+            <p class="conceito">Conceito visual da capa · Gabriel</p>
+            <p>Pegamos a ideia do homem vitruviano, que simboliza a harmonia entre o corpo humano e sua geometria com o nosso universo, e a substituímos por uma mosca, que simboliza sua transformação através da história. A sujeira, junto à gosma correndo no símbolo, significa a nojeira e o caos que o protagonista causa após a transformação.</p>
+            <blockquote>“Nesse filme transformado em livro, quero explorar a ideia onde virar uma mosca é a versão mais minúscula e repugnante que o protagonista possa se sentir, por não conseguir fazer sua máquina de teletransporte funcionar.”<cite>Gabriel Melo</cite></blockquote>
+          </article>
+        </div>
+
+        <h3 class="d-h3" style="margin-top:3.4rem">3.1 · Artistas e integrantes</h3>
+        <p class="d-txt" style="margin-bottom:1.4rem">Crédito aos criadores do projeto, vinculando cada integrante diretamente à direção de arte de um dos volumes do catálogo.</p>
+        <div class="d-pessoas">
+          <div class="d-pessoa c1">
+            <span class="ini" aria-hidden="true">Y</span>
+            <div><strong>Yann Fidelis Vasconcelos</strong><span class="ra">RA 12526214265</span><span class="livro-ref">O Enigma de Outro Mundo</span></div>
+          </div>
+          <div class="d-pessoa c2">
+            <span class="ini" aria-hidden="true">W</span>
+            <div><strong>Wallace Alexandre de Oliveira</strong><span class="ra">RA 12526214289</span><span class="livro-ref">A Hora do Pesadelo</span></div>
+          </div>
+          <div class="d-pessoa c3">
+            <span class="ini" aria-hidden="true">C</span>
+            <div><strong>Clara Pasquini Guilherme</strong><span class="ra">RA 12526210105</span><span class="livro-ref">A Bruxa de Blair</span></div>
+          </div>
+          <div class="d-pessoa c4">
+            <span class="ini" aria-hidden="true">G</span>
+            <div><strong>Gabriel Melo Vieira Ramos</strong><span class="ra">RA 12526217130</span><span class="livro-ref">A Mosca</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. REDES SOCIAIS -->
+    <section class="d-sec" id="redes">
+      <div class="d-wrap">
+        <h2 class="d-titulo"><span>04</span>Redes sociais</h2>
+        <div class="d-grid" style="margin-top:0">
+          <article class="card-sobre">
+            <h3>Banner de apresentação</h3>
+            <p class="pendente">Qual o conceito do banner criado para a rede social e como ele conversa com o visual do site?</p>
+          </article>
+          <article class="card-sobre">
+            <h3>Reels / vídeo promocional</h3>
+            <p class="pendente">Qual o roteiro/ideia do reels produzido para divulgar a editora?</p>
+          </article>
+        </div>
+        <div class="d-acoes">
+          <a class="botao botao-pasta" href="perfil.html">Ver a página fictícia da Hexsight <span class="seta" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROCESSO -->
+    <section class="d-sec" id="processo">
+      <div class="d-wrap">
+        <h2 class="d-titulo"><span>05</span>Processo de criação e evolução</h2>
+        <h3 class="d-h3">Referências visuais (moodboard)</h3>
+        <p class="d-txt">Clique em uma imagem para abri-la em tamanho maior.</p>
+
+        <div class="d-mood">
+          <figure>
+            <a href="assets/documentacao/moodboard-1.webp" target="_blank" rel="noopener"><img src="assets/documentacao/moodboard-1.webp" alt="Moodboard com capas de livros de terror clássicas e contemporâneas" width="1278" height="1000" loading="lazy"></a>
+            <figcaption>Referência 01</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/documentacao/moodboard-2.webp" target="_blank" rel="noopener"><img src="assets/documentacao/moodboard-2.webp" alt="Moodboard com pôsteres e capas de suspense em vermelho, preto e branco" width="1211" height="872" loading="lazy"></a>
+            <figcaption>Referência 02</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/documentacao/moodboard-3.webp" target="_blank" rel="noopener"><img src="assets/documentacao/moodboard-3.webp" alt="Moodboard com capas de livros de terror de Stephen King e outros autores" width="899" height="1599" loading="lazy"></a>
+            <figcaption>Referência 03</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape-nome" aria-hidden="true">hexsight</p>
+    <p>A Hexsight é uma editora fictícia. Este documento faz parte de um trabalho de curso e as referências visuais pertencem aos seus respectivos autores.</p>
+  </footer>
+
+</body>
+</html>
