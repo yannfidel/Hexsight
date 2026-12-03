@@ -641,11 +641,7 @@ section.livros { background: var(--preto); padding-bottom: clamp(2.5rem, 6vw, 4.
     radial-gradient(35% 28% at 75% 40%, rgba(160, 60, 60, 0.22), transparent 70%);
   filter: blur(30px); animation: deriva 26s ease-in-out infinite alternate;
 }
-.tema-pesadelo .capa-arquivo { animation: sono 9s ease-in-out infinite; }
-@keyframes sono {
-  0%, 100% { filter: drop-shadow(0 30px 38px rgba(0, 0, 0, 0.75)) blur(0); }
-  50%      { filter: drop-shadow(0 30px 38px rgba(0, 0, 0, .75)) blur(1.4px); }
-}
+
 
 /* ---------- III · BRUXA DE BLAIR: mata fechada, lanterna e câmera de mão ---------- */
 .tema-bruxa {
